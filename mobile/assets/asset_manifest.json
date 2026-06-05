@@ -1,0 +1,125 @@
+{
+  "version": 1,
+  "interactions": [
+    {
+      "code": "miss_you",
+      "lottie": "assets/lottie/miss_you.json",
+      "sound": "assets/sounds/miss_you.wav"
+    },
+    {
+      "code": "call",
+      "lottie": "assets/lottie/call.json",
+      "sound": "assets/sounds/call.wav"
+    },
+    {
+      "code": "nudge_me",
+      "lottie": "assets/lottie/nudge_me.json",
+      "sound": "assets/sounds/nudge_me.wav"
+    },
+    {
+      "code": "good_morning",
+      "lottie": "assets/lottie/good_morning.json",
+      "sound": "assets/sounds/good_morning.wav"
+    },
+    {
+      "code": "good_night",
+      "lottie": "assets/lottie/good_night.json",
+      "sound": "assets/sounds/good_night.wav"
+    },
+    {
+      "code": "kiss",
+      "lottie": "assets/lottie/kiss.json",
+      "sound": "assets/sounds/kiss.wav"
+    },
+    {
+      "code": "hug_tight",
+      "lottie": "assets/lottie/hug_tight.json",
+      "sound": "assets/sounds/hug_tight.wav"
+    },
+    {
+      "code": "poke",
+      "lottie": "assets/lottie/poke.json",
+      "sound": "assets/sounds/poke.wav"
+    },
+    {
+      "code": "spank",
+      "lottie": "assets/lottie/spank.json",
+      "sound": "assets/sounds/spank.wav"
+    },
+    {
+      "code": "sleepy",
+      "lottie": "assets/lottie/sleepy.json",
+      "sound": "assets/sounds/sleepy.wav"
+    },
+    {
+      "code": "hungry",
+      "lottie": "assets/lottie/hungry.json",
+      "sound": "assets/sounds/hungry.wav"
+    },
+    {
+      "code": "tired",
+      "lottie": "assets/lottie/tired.json",
+      "sound": "assets/sounds/tired.wav"
+    },
+    {
+      "code": "working",
+      "lottie": "assets/lottie/working.json",
+      "sound": "assets/sounds/working.wav"
+    },
+    {
+      "code": "happy",
+      "lottie": "assets/lottie/happy.json",
+      "sound": "assets/sounds/happy.wav"
+    },
+    {
+      "code": "wronged",
+      "lottie": "assets/lottie/wronged.json",
+      "sound": "assets/sounds/wronged.wav"
+    },
+    {
+      "code": "need_comfort",
+      "lottie": "assets/lottie/need_comfort.json",
+      "sound": "assets/sounds/need_comfort.wav"
+    },
+    {
+      "code": "drink_water",
+      "lottie": "assets/lottie/drink_water.json",
+      "sound": "assets/sounds/drink_water.wav"
+    },
+    {
+      "code": "eat_reminder",
+      "lottie": "assets/lottie/eat_reminder.json",
+      "sound": "assets/sounds/eat_reminder.wav"
+    },
+    {
+      "code": "wait_me",
+      "lottie": "assets/lottie/wait_me.json",
+      "sound": "assets/sounds/wait_me.wav"
+    },
+    {
+      "code": "safe_trip",
+      "lottie": "assets/lottie/safe_trip.json",
+      "sound": "assets/sounds/safe_trip.wav"
+    },
+    {
+      "code": "cheer_up",
+      "lottie": "assets/lottie/cheer_up.json",
+      "sound": "assets/sounds/cheer_up.wav"
+    },
+    {
+      "code": "sorry",
+      "lottie": "assets/lottie/sorry.json",
+      "sound": "assets/sounds/sorry.wav"
+    },
+    {
+      "code": "forgiven",
+      "lottie": "assets/lottie/forgiven.json",
+      "sound": "assets/sounds/forgiven.wav"
+    },
+    {
+      "code": "anniversary",
+      "lottie": "assets/lottie/anniversary.json",
+      "sound": "assets/sounds/anniversary.wav"
+    }
+  ]
+}

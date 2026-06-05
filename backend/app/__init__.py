@@ -1,0 +1,1 @@
+"""Couples API application package."""

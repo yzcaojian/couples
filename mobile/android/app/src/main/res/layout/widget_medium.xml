@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FFFFF5EB"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/widget_medium_title"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="发给 TA ♥"
+        android:textColor="#FF5C4033"
+        android:textSize="14sp"
+        android:textStyle="bold" />
+
+    <GridLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginTop="8dp"
+        android:columnCount="2"
+        android:rowCount="2">
+
+        <TextView
+            android:id="@+id/widget_btn_0"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1"
+            android:layout_margin="4dp"
+            android:background="#FFFFFFFF"
+            android:gravity="center"
+            android:text="想你了"
+            android:textColor="#FF5C4033"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/widget_btn_1"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1"
+            android:layout_margin="4dp"
+            android:background="#FFFFFFFF"
+            android:gravity="center"
+            android:text="呼叫"
+            android:textColor="#FF5C4033"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/widget_btn_2"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1"
+            android:layout_margin="4dp"
+            android:background="#FFFFFFFF"
+            android:gravity="center"
+            android:text="晚安"
+            android:textColor="#FF5C4033"
+            android:textSize="13sp" />
+
+        <TextView
+            android:id="@+id/widget_btn_3"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_rowWeight="1"
+            android:layout_margin="4dp"
+            android:background="#FFFFFFFF"
+            android:gravity="center"
+            android:text="戳戳"
+            android:textColor="#FF5C4033"
+            android:textSize="13sp" />
+    </GridLayout>
+</LinearLayout>

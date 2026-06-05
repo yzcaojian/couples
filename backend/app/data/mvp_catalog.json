@@ -1,0 +1,449 @@
+{
+  "catalogVersion": "20260603",
+  "categories": [
+    { "id": "C01", "name": "想你念你", "sort": 1 },
+    { "id": "C02", "name": "问候仪式", "sort": 2 },
+    { "id": "C03", "name": "亲亲亲密", "sort": 3 },
+    { "id": "C04", "name": "玩闹调皮", "sort": 4 },
+    { "id": "C05", "name": "生活状态", "sort": 5 },
+    { "id": "C06", "name": "心情情绪", "sort": 6 },
+    { "id": "C07", "name": "关怀照顾", "sort": 7 },
+    { "id": "C08", "name": "约定行动", "sort": 8 },
+    { "id": "C09", "name": "鼓励道歉", "sort": 9 },
+    { "id": "C10", "name": "节日仪式", "sort": 10 }
+  ],
+  "interactions": [
+    {
+      "code": "miss_you",
+      "name": "想你了",
+      "copyText": "突然好想你呀",
+      "categoryId": "C01",
+      "level": "daily",
+      "requiresIntimate": false,
+      "hapticPattern": "V-02",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/miss_you.json",
+        "soundUrl": "https://cdn.example.com/sound/miss_you.mp3",
+        "previewUrl": "https://cdn.example.com/preview/miss_you.png",
+        "lockPreviewUrl": null
+      },
+      "replySuggestions": [{ "code": "miss_you", "name": "我也想你" }],
+      "enabled": true,
+      "sort": 1
+    },
+    {
+      "code": "call",
+      "name": "呼叫",
+      "copyText": "快接电话～",
+      "categoryId": "C01",
+      "level": "daily",
+      "requiresIntimate": false,
+      "hapticPattern": "V-05",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/call.json",
+        "soundUrl": "https://cdn.example.com/sound/call.mp3",
+        "previewUrl": "https://cdn.example.com/preview/call.png",
+        "lockPreviewUrl": null
+      },
+      "replySuggestions": [],
+      "enabled": true,
+      "sort": 2
+    },
+    {
+      "code": "nudge_me",
+      "name": "快理我",
+      "copyText": "怎么不理人家",
+      "categoryId": "C01",
+      "level": "funny",
+      "requiresIntimate": false,
+      "hapticPattern": "V-02",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/nudge_me.json",
+        "soundUrl": "https://cdn.example.com/sound/nudge_me.mp3",
+        "previewUrl": "https://cdn.example.com/preview/nudge_me.png",
+        "lockPreviewUrl": null
+      },
+      "replySuggestions": [{ "code": "miss_you", "name": "来啦来啦" }],
+      "enabled": true,
+      "sort": 3
+    },
+    {
+      "code": "good_morning",
+      "name": "早安",
+      "copyText": "早安，今天也要开心",
+      "categoryId": "C02",
+      "level": "daily",
+      "requiresIntimate": false,
+      "hapticPattern": "V-01",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/good_morning.json",
+        "soundUrl": "https://cdn.example.com/sound/good_morning.mp3",
+        "previewUrl": "https://cdn.example.com/preview/good_morning.png",
+        "lockPreviewUrl": null
+      },
+      "replySuggestions": [],
+      "enabled": true,
+      "sort": 4
+    },
+    {
+      "code": "good_night",
+      "name": "晚安",
+      "copyText": "晚安，好梦呀",
+      "categoryId": "C02",
+      "level": "daily",
+      "requiresIntimate": false,
+      "hapticPattern": "V-01",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/good_night.json",
+        "soundUrl": "https://cdn.example.com/sound/good_night.mp3",
+        "previewUrl": "https://cdn.example.com/preview/good_night.png",
+        "lockPreviewUrl": null
+      },
+      "replySuggestions": [],
+      "enabled": true,
+      "sort": 5
+    },
+    {
+      "code": "kiss",
+      "name": "亲亲",
+      "copyText": "mua～",
+      "categoryId": "C03",
+      "level": "intimate",
+      "requiresIntimate": true,
+      "hapticPattern": "V-03",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/kiss.json",
+        "soundUrl": "https://cdn.example.com/sound/kiss.mp3",
+        "previewUrl": "https://cdn.example.com/preview/kiss.png",
+        "lockPreviewUrl": "https://cdn.example.com/preview/kiss_blur.png"
+      },
+      "replySuggestions": [],
+      "enabled": true,
+      "sort": 6
+    },
+    {
+      "code": "hug_tight",
+      "name": "抱紧紧",
+      "copyText": "抱紧紧不放",
+      "categoryId": "C03",
+      "level": "romantic",
+      "requiresIntimate": true,
+      "hapticPattern": "V-02",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/hug_tight.json",
+        "soundUrl": "https://cdn.example.com/sound/hug_tight.mp3",
+        "previewUrl": "https://cdn.example.com/preview/hug_tight.png",
+        "lockPreviewUrl": null
+      },
+      "replySuggestions": [],
+      "enabled": true,
+      "sort": 7
+    },
+    {
+      "code": "poke",
+      "name": "戳戳",
+      "copyText": "戳你一下",
+      "categoryId": "C04",
+      "level": "funny",
+      "requiresIntimate": false,
+      "hapticPattern": "V-01",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/poke.json",
+        "soundUrl": "https://cdn.example.com/sound/poke.mp3",
+        "previewUrl": "https://cdn.example.com/preview/poke.png",
+        "lockPreviewUrl": null
+      },
+      "replySuggestions": [],
+      "enabled": true,
+      "sort": 8
+    },
+    {
+      "code": "spank",
+      "name": "打屁股",
+      "copyText": "打屁屁！",
+      "categoryId": "C04",
+      "level": "intimate",
+      "requiresIntimate": true,
+      "hapticPattern": "V-01",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/spank.json",
+        "soundUrl": "https://cdn.example.com/sound/spank.mp3",
+        "previewUrl": "https://cdn.example.com/preview/spank.png",
+        "lockPreviewUrl": "https://cdn.example.com/preview/spank_blur.png"
+      },
+      "replySuggestions": [],
+      "enabled": true,
+      "sort": 9
+    },
+    {
+      "code": "sleepy",
+      "name": "困了",
+      "copyText": "好困好困…",
+      "categoryId": "C05",
+      "level": "daily",
+      "requiresIntimate": false,
+      "hapticPattern": "V-01",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/sleepy.json",
+        "soundUrl": "https://cdn.example.com/sound/sleepy.mp3",
+        "previewUrl": "https://cdn.example.com/preview/sleepy.png",
+        "lockPreviewUrl": null
+      },
+      "replySuggestions": [{ "code": "kiss", "name": "晚安吻" }],
+      "enabled": true,
+      "sort": 10
+    },
+    {
+      "code": "hungry",
+      "name": "好饿呀",
+      "copyText": "肚子饿扁啦",
+      "categoryId": "C05",
+      "level": "daily",
+      "requiresIntimate": false,
+      "hapticPattern": "V-02",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/hungry.json",
+        "soundUrl": "https://cdn.example.com/sound/hungry.mp3",
+        "previewUrl": "https://cdn.example.com/preview/hungry.png",
+        "lockPreviewUrl": null
+      },
+      "replySuggestions": [],
+      "enabled": true,
+      "sort": 11
+    },
+    {
+      "code": "tired",
+      "name": "累了",
+      "copyText": "累瘫了",
+      "categoryId": "C05",
+      "level": "daily",
+      "requiresIntimate": false,
+      "hapticPattern": "V-01",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/tired.json",
+        "soundUrl": "https://cdn.example.com/sound/tired.mp3",
+        "previewUrl": "https://cdn.example.com/preview/tired.png",
+        "lockPreviewUrl": null
+      },
+      "replySuggestions": [],
+      "enabled": true,
+      "sort": 12
+    },
+    {
+      "code": "working",
+      "name": "在工作",
+      "copyText": "搬砖中…",
+      "categoryId": "C05",
+      "level": "daily",
+      "requiresIntimate": false,
+      "hapticPattern": "V-01",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/working.json",
+        "soundUrl": "https://cdn.example.com/sound/working.mp3",
+        "previewUrl": "https://cdn.example.com/preview/working.png",
+        "lockPreviewUrl": null
+      },
+      "replySuggestions": [],
+      "enabled": true,
+      "sort": 13
+    },
+    {
+      "code": "happy",
+      "name": "开心",
+      "copyText": "今天超开心",
+      "categoryId": "C06",
+      "level": "daily",
+      "requiresIntimate": false,
+      "hapticPattern": "V-07",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/happy.json",
+        "soundUrl": "https://cdn.example.com/sound/happy.mp3",
+        "previewUrl": "https://cdn.example.com/preview/happy.png",
+        "lockPreviewUrl": null
+      },
+      "replySuggestions": [],
+      "enabled": true,
+      "sort": 14
+    },
+    {
+      "code": "wronged",
+      "name": "委屈",
+      "copyText": "有点委屈",
+      "categoryId": "C06",
+      "level": "daily",
+      "requiresIntimate": false,
+      "hapticPattern": "V-01",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/wronged.json",
+        "soundUrl": "https://cdn.example.com/sound/wronged.mp3",
+        "previewUrl": "https://cdn.example.com/preview/wronged.png",
+        "lockPreviewUrl": null
+      },
+      "replySuggestions": [{ "code": "hug_tight", "name": "抱紧紧" }],
+      "enabled": true,
+      "sort": 15
+    },
+    {
+      "code": "need_comfort",
+      "name": "求安慰",
+      "copyText": "要抱抱安慰",
+      "categoryId": "C06",
+      "level": "romantic",
+      "requiresIntimate": false,
+      "hapticPattern": "V-06",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/need_comfort.json",
+        "soundUrl": "https://cdn.example.com/sound/need_comfort.mp3",
+        "previewUrl": "https://cdn.example.com/preview/need_comfort.png",
+        "lockPreviewUrl": null
+      },
+      "replySuggestions": [{ "code": "hug_tight", "name": "抱紧紧" }],
+      "enabled": true,
+      "sort": 16
+    },
+    {
+      "code": "drink_water",
+      "name": "多喝水",
+      "copyText": "记得喝水哦",
+      "categoryId": "C07",
+      "level": "daily",
+      "requiresIntimate": false,
+      "hapticPattern": "V-01",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/drink_water.json",
+        "soundUrl": "https://cdn.example.com/sound/drink_water.mp3",
+        "previewUrl": "https://cdn.example.com/preview/drink_water.png",
+        "lockPreviewUrl": null
+      },
+      "replySuggestions": [],
+      "enabled": true,
+      "sort": 17
+    },
+    {
+      "code": "eat_reminder",
+      "name": "记得吃饭",
+      "copyText": "饭饭吃了吗",
+      "categoryId": "C07",
+      "level": "daily",
+      "requiresIntimate": false,
+      "hapticPattern": "V-02",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/eat_reminder.json",
+        "soundUrl": "https://cdn.example.com/sound/eat_reminder.mp3",
+        "previewUrl": "https://cdn.example.com/preview/eat_reminder.png",
+        "lockPreviewUrl": null
+      },
+      "replySuggestions": [],
+      "enabled": true,
+      "sort": 18
+    },
+    {
+      "code": "wait_me",
+      "name": "等我",
+      "copyText": "等我一下",
+      "categoryId": "C08",
+      "level": "daily",
+      "requiresIntimate": false,
+      "hapticPattern": "V-01",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/wait_me.json",
+        "soundUrl": "https://cdn.example.com/sound/wait_me.mp3",
+        "previewUrl": "https://cdn.example.com/preview/wait_me.png",
+        "lockPreviewUrl": null
+      },
+      "replySuggestions": [],
+      "enabled": true,
+      "sort": 19
+    },
+    {
+      "code": "safe_trip",
+      "name": "路上小心",
+      "copyText": "路上注意安全",
+      "categoryId": "C08",
+      "level": "daily",
+      "requiresIntimate": false,
+      "hapticPattern": "V-01",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/safe_trip.json",
+        "soundUrl": "https://cdn.example.com/sound/safe_trip.mp3",
+        "previewUrl": "https://cdn.example.com/preview/safe_trip.png",
+        "lockPreviewUrl": null
+      },
+      "replySuggestions": [],
+      "enabled": true,
+      "sort": 20
+    },
+    {
+      "code": "cheer_up",
+      "name": "加油鸭",
+      "copyText": "加油呀！",
+      "categoryId": "C09",
+      "level": "daily",
+      "requiresIntimate": false,
+      "hapticPattern": "V-07",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/cheer_up.json",
+        "soundUrl": "https://cdn.example.com/sound/cheer_up.mp3",
+        "previewUrl": "https://cdn.example.com/preview/cheer_up.png",
+        "lockPreviewUrl": null
+      },
+      "replySuggestions": [],
+      "enabled": true,
+      "sort": 21
+    },
+    {
+      "code": "sorry",
+      "name": "对不起",
+      "copyText": "对不起嘛",
+      "categoryId": "C09",
+      "level": "daily",
+      "requiresIntimate": false,
+      "hapticPattern": "V-01",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/sorry.json",
+        "soundUrl": "https://cdn.example.com/sound/sorry.mp3",
+        "previewUrl": "https://cdn.example.com/preview/sorry.png",
+        "lockPreviewUrl": null
+      },
+      "replySuggestions": [{ "code": "forgiven", "name": "原谅你" }],
+      "enabled": true,
+      "sort": 22
+    },
+    {
+      "code": "forgiven",
+      "name": "原谅你",
+      "copyText": "好啦原谅你",
+      "categoryId": "C09",
+      "level": "daily",
+      "requiresIntimate": false,
+      "hapticPattern": "V-02",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/forgiven.json",
+        "soundUrl": "https://cdn.example.com/sound/forgiven.mp3",
+        "previewUrl": "https://cdn.example.com/preview/forgiven.png",
+        "lockPreviewUrl": null
+      },
+      "replySuggestions": [],
+      "enabled": true,
+      "sort": 23
+    },
+    {
+      "code": "anniversary",
+      "name": "纪念日快乐",
+      "copyText": "在一起啦",
+      "categoryId": "C10",
+      "level": "romantic",
+      "requiresIntimate": false,
+      "hapticPattern": "V-07",
+      "assets": {
+        "lottieUrl": "https://cdn.example.com/lottie/anniversary.json",
+        "soundUrl": "https://cdn.example.com/sound/anniversary.mp3",
+        "previewUrl": "https://cdn.example.com/preview/anniversary.png",
+        "lockPreviewUrl": null
+      },
+      "replySuggestions": [],
+      "enabled": true,
+      "sort": 24
+    }
+  ]
+}

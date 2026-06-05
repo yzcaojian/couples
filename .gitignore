@@ -1,0 +1,33 @@
+# Python / Backend
+backend/.venv/
+backend/**/__pycache__/
+backend/**/*.pyc
+backend/*.egg-info/
+backend/.pytest_cache/
+backend/.env
+backend/*.db
+backend/.mypy_cache/
+
+# Flutter / Mobile
+mobile/.dart_tool/
+mobile/.flutter-plugins
+mobile/.flutter-plugins-dependencies
+mobile/.pub-cache/
+mobile/.pub/
+mobile/build/
+mobile/**/*.apk
+mobile/android/.gradle/
+mobile/android/local.properties
+mobile/android/**/hs_err_pid*.log
+mobile/ios/Pods/
+mobile/ios/.symlinks/
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+*.iml
+.vscode/
+
+# Local tooling
+.commit-msg.txt
