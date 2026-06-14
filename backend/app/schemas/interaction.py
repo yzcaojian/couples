@@ -52,6 +52,7 @@ class CatalogResponse(BaseModel):
 class SendInteractionRequest(BaseModel):
     interaction_code: str = Field(..., alias="interactionCode")
     source: str = "app"
+    burst_count: int = Field(1, alias="burstCount", ge=1, le=99)
     in_reply_to_event_id: str | None = Field(None, alias="inReplyToEventId")
 
     model_config = {"populate_by_name": True}
@@ -60,6 +61,7 @@ class SendInteractionRequest(BaseModel):
 class SendInteractionResponse(BaseModel):
     event_id: str = Field(..., alias="eventId")
     interaction_code: str = Field(..., alias="interactionCode")
+    burst_count: int = Field(1, alias="burstCount")
     sender_id: str = Field(..., alias="senderId")
     receiver_id: str = Field(..., alias="receiverId")
     created_at: datetime = Field(..., alias="createdAt")
@@ -79,6 +81,7 @@ class UnreadSender(BaseModel):
 class UnreadItem(BaseModel):
     event_id: str = Field(..., alias="eventId")
     interaction_code: str = Field(..., alias="interactionCode")
+    burst_count: int = Field(1, alias="burstCount")
     sender: UnreadSender
     created_at: datetime = Field(..., alias="createdAt")
     reply_suggestions: list[ReplySuggestion] = Field(

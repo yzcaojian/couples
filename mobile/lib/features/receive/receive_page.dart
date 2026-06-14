@@ -12,6 +12,7 @@ import '../../core/theme/theme_controller.dart';
 
 import '../../data/models/app_models.dart';
 import '../../data/repositories/app_repositories.dart';
+import '../../features/interaction/interaction_emojis.dart';
 import '../../features/interaction/interaction_media_view.dart';
 import '../../features/interaction/interaction_sound.dart';
 import '../../features/session/session_controller.dart';
@@ -130,7 +131,11 @@ class _ReceivePageState extends ConsumerState<ReceivePage> {
 
               Text(
 
-                widget.payload.name,
+                widget.payload.burstCount > 1
+
+                    ? '${widget.payload.name} ×${widget.payload.burstCount}'
+
+                    : widget.payload.name,
 
                 style: TextStyle(
 
@@ -143,6 +148,20 @@ class _ReceivePageState extends ConsumerState<ReceivePage> {
                 ),
 
               ),
+
+              if (widget.payload.burstCount > 1) ...[
+
+                const SizedBox(height: 8),
+
+                Text(
+
+                  emojiForInteraction(widget.payload.interactionCode),
+
+                  style: const TextStyle(fontSize: 48),
+
+                ),
+
+              ],
 
               const SizedBox(height: 12),
 

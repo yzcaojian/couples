@@ -45,7 +45,7 @@ def reset_db_engine() -> None:
 
 
 async def init_db() -> None:
-    """SQLite 本地开发：自动建表。"""
+    """SQLite 本地开发：自动建表并补齐新增列。"""
     settings = get_settings()
     if not settings.database_url.startswith("sqlite"):
         return
@@ -54,6 +54,23 @@ async def init_db() -> None:
     engine = _get_engine()
     async with engine.begin() as conn:
         await conn.run_sync(Base.metadata.create_all)
+        await conn.run_sync(_ensure_sqlite_columns)
+
+
+def _ensure_sqlite_columns(connection) -> None:
+    from sqlalchemy import inspect, text
+
+    inspector = inspect(connection)
+    if not inspector.has_table("interaction_events"):
+        return
+    columns = {col["name"] for col in inspector.get_columns("interaction_events")}
+    if "burst_count" not in columns:
+        connection.execute(
+            text(
+                "ALTER TABLE interaction_events "
+                "ADD COLUMN burst_count INTEGER NOT NULL DEFAULT 1"
+            )
+        )
 
 
 async def get_db() -> AsyncGenerator[AsyncSession, None]:

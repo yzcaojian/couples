@@ -1,6 +1,6 @@
 from datetime import date, datetime
 
-from sqlalchemy import Boolean, Date, DateTime, ForeignKey, String, Text, func
+from sqlalchemy import Boolean, Date, DateTime, ForeignKey, Integer, String, Text, func
 from sqlalchemy import JSON
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
@@ -55,6 +55,7 @@ class InteractionEvent(Base):
     sender_id: Mapped[str] = mapped_column(String(32), ForeignKey("users.id"), index=True)
     receiver_id: Mapped[str] = mapped_column(String(32), ForeignKey("users.id"), index=True)
     interaction_code: Mapped[str] = mapped_column(String(64), index=True)
+    burst_count: Mapped[int] = mapped_column(Integer, default=1)
     source: Mapped[str] = mapped_column(String(32), default="app")
     in_reply_to_id: Mapped[str | None] = mapped_column(String(32), nullable=True)
     read_at: Mapped[datetime | None] = mapped_column(DateTime(timezone=True), nullable=True)

@@ -83,6 +83,60 @@ async def test_pair_and_send_miss_you(
 
 
 @pytest.mark.asyncio
+async def test_send_burst_count(client: AsyncClient, fake_redis: Redis):
+    user_a = await login(client, "13800000003", fake_redis)
+    user_b = await login(client, "13800000004", fake_redis)
+    token_a = user_a["accessToken"]
+    token_b = user_b["accessToken"]
+
+    invite_code = (
+        await client.post("/v1/pairs/invite", headers=auth_headers(token_a))
+    ).json()["data"]["inviteCode"]
+    await client.post(
+        "/v1/pairs/join",
+        headers=auth_headers(token_b),
+        json={"inviteCode": invite_code},
+    )
+
+    send_resp = await client.post(
+        "/v1/interactions/send",
+        headers=auth_headers(token_a),
+        json={"interactionCode": "poke", "source": "app", "burstCount": 5},
+    )
+    assert send_resp.status_code == 200
+    assert send_resp.json()["data"]["burstCount"] == 5
+
+    unread = (
+        await client.get("/v1/interactions/unread", headers=auth_headers(token_b))
+    ).json()["data"]
+    assert unread["total"] == 1
+    assert unread["items"][0]["burstCount"] == 5
+
+
+@pytest.mark.asyncio
+async def test_invite_status_completed_after_join(client: AsyncClient, fake_redis: Redis):
+    user_a = await login(client, "13800000005", fake_redis)
+    user_b = await login(client, "13800000006", fake_redis)
+    token_a = user_a["accessToken"]
+    token_b = user_b["accessToken"]
+
+    await client.post("/v1/pairs/invite", headers=auth_headers(token_a))
+    invite_code = (
+        await client.post("/v1/pairs/invite", headers=auth_headers(token_a))
+    ).json()["data"]["inviteCode"]
+    await client.post(
+        "/v1/pairs/join",
+        headers=auth_headers(token_b),
+        json={"inviteCode": invite_code},
+    )
+
+    status = (
+        await client.get("/v1/pairs/invite/status", headers=auth_headers(token_a))
+    ).json()["data"]
+    assert status["status"] == "completed"
+
+
+@pytest.mark.asyncio
 async def test_intimate_interaction_requires_both_enabled(
     client: AsyncClient,
     fake_redis: Redis,

@@ -106,6 +106,8 @@ class ReceivePayload {
 
     this.hapticPattern = 'V-01',
 
+    this.burstCount = 1,
+
   });
 
 
@@ -121,6 +123,8 @@ class ReceivePayload {
   final String senderNickname;
 
   final String hapticPattern;
+
+  final int burstCount;
 
 }
 

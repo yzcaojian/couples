@@ -200,12 +200,20 @@ class _InteractionAnimationViewState extends State<InteractionAnimationView>
   }
 }
 
-/// 发送成功时的 brief 反馈动画
+/// 发送成功时的 brief 反馈动画（支持连点倍数）
 class SendBurstOverlay extends StatefulWidget {
-  const SendBurstOverlay({super.key, required this.emoji, required this.onDone});
+  const SendBurstOverlay({
+    super.key,
+    required this.emoji,
+    required this.onDone,
+    this.count = 1,
+    this.autoDismiss = true,
+  });
 
   final String emoji;
+  final int count;
   final VoidCallback onDone;
+  final bool autoDismiss;
 
   @override
   State<SendBurstOverlay> createState() => _SendBurstOverlayState();
@@ -217,11 +225,24 @@ class _SendBurstOverlayState extends State<SendBurstOverlay> with SingleTickerPr
   @override
   void initState() {
     super.initState();
-    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 900))
-      ..forward()
-      ..addStatusListener((s) {
-        if (s == AnimationStatus.completed) widget.onDone();
+    _controller = AnimationController(vsync: this, duration: const Duration(milliseconds: 900));
+    if (widget.autoDismiss) {
+      _controller.forward().whenComplete(() {
+        if (mounted) widget.onDone();
       });
+    } else {
+      _controller.repeat(reverse: true);
+    }
+  }
+
+  @override
+  void didUpdateWidget(covariant SendBurstOverlay oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (!widget.autoDismiss && widget.count != oldWidget.count) {
+      _controller
+        ..reset()
+        ..repeat(reverse: true);
+    }
   }
 
   @override
@@ -236,12 +257,29 @@ class _SendBurstOverlayState extends State<SendBurstOverlay> with SingleTickerPr
       child: AnimatedBuilder(
         animation: _controller,
         builder: (context, child) {
-          final t = Curves.easeOut.transform(_controller.value);
+          final t = widget.autoDismiss
+              ? Curves.easeOut.transform(_controller.value)
+              : 0.85 + (_controller.value * 0.15);
           return Opacity(
-            opacity: 1 - t,
+            opacity: widget.autoDismiss ? (1 - t).clamp(0.0, 1.0) : 1.0,
             child: Transform.scale(
-              scale: 0.6 + t * 0.8,
-              child: Text(widget.emoji, style: const TextStyle(fontSize: 72)),
+              scale: widget.autoDismiss ? 0.6 + t * 0.5 : t,
+              child: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(widget.emoji, style: const TextStyle(fontSize: 72)),
+                  if (widget.count > 1)
+                    Text(
+                      '×${widget.count}',
+                      style: TextStyle(
+                        fontSize: 36,
+                        fontWeight: FontWeight.bold,
+                        color: Colors.pink.shade300,
+                        shadows: const [Shadow(blurRadius: 8, color: Colors.white)],
+                      ),
+                    ),
+                ],
+              ),
             ),
           );
         },

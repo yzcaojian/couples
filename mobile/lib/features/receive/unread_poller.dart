@@ -81,6 +81,7 @@ class _UnreadPollerState extends ConsumerState<UnreadPoller> with WidgetsBinding
           copyText: latest.copyText,
           senderNickname: latest.senderNickname,
           hapticPattern: item?.hapticPattern ?? 'V-01',
+          burstCount: latest.burstCount,
         ),
       );
 

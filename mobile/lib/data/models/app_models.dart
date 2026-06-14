@@ -278,6 +278,7 @@ class UnreadInteraction {
     required this.interactionName,
     required this.senderNickname,
     required this.copyText,
+    this.burstCount = 1,
   });
 
   final String eventId;
@@ -285,6 +286,7 @@ class UnreadInteraction {
   final String interactionName;
   final String senderNickname;
   final String copyText;
+  final int burstCount;
 }
 
 class PairInvite {
@@ -295,6 +297,20 @@ class PairInvite {
   }
 
   final String inviteCode;
+}
+
+class InviteStatus {
+  InviteStatus({required this.status, this.inviteCode});
+
+  factory InviteStatus.fromJson(Map<String, dynamic> json) {
+    return InviteStatus(
+      status: json['status'] as String,
+      inviteCode: json['inviteCode'] as String?,
+    );
+  }
+
+  final String status;
+  final String? inviteCode;
 }
 
 class WidgetTokenResult {

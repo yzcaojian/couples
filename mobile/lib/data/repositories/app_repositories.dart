@@ -100,6 +100,11 @@ class PairRepository {
       data: {'inviteCode': inviteCode},
     );
   }
+
+  Future<InviteStatus> getInviteStatus() async {
+    final response = await _client.dio.get<Map<String, dynamic>>('/pairs/invite/status');
+    return InviteStatus.fromJson(_client.unwrapData(response, (d) => d as Map<String, dynamic>));
+  }
 }
 
 class InteractionRepository {
@@ -117,10 +122,15 @@ class InteractionRepository {
   Future<void> send({
     required String interactionCode,
     String source = 'app',
+    int burstCount = 1,
   }) async {
     await _client.dio.post<Map<String, dynamic>>(
       '/interactions/send',
-      data: {'interactionCode': interactionCode, 'source': source},
+      data: {
+        'interactionCode': interactionCode,
+        'source': source,
+        'burstCount': burstCount,
+      },
     );
   }
 
@@ -140,6 +150,7 @@ class InteractionRepository {
         interactionName: item?.name ?? code,
         senderNickname: sender['nickname'] as String? ?? 'TA',
         copyText: item?.copyText ?? '',
+        burstCount: json['burstCount'] as int? ?? 1,
       );
     }).toList();
   }

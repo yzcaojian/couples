@@ -34,6 +34,7 @@ async def send_interaction_endpoint(
         body.source,
         body.in_reply_to_event_id,
         idempotency_key,
+        body.burst_count,
     )
     return ok(result.model_dump(by_alias=True))
 

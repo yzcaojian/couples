@@ -27,6 +27,7 @@ async def send_interaction(
     source: str,
     in_reply_to_event_id: str | None,
     idempotency_key: str | None,
+    burst_count: int = 1,
 ) -> SendInteractionResponse:
     if not sender.partner_id:
         raise AppException(ErrorCode.NOT_PAIRED, http_status=403)
@@ -54,6 +55,8 @@ async def send_interaction(
     elif send_count > 60:
         raise AppException(ErrorCode.BAD_REQUEST, message="发送太频繁，请稍后再试", http_status=429)
 
+    burst_count = max(1, min(burst_count, 99))
+
     if idempotency_key:
         existing = await db.execute(
             select(InteractionEvent).where(InteractionEvent.idempotency_key == idempotency_key)
@@ -63,6 +66,7 @@ async def send_interaction(
             return SendInteractionResponse(
                 event_id=event.id,
                 interaction_code=event.interaction_code,
+                burst_count=event.burst_count,
                 sender_id=event.sender_id,
                 receiver_id=event.receiver_id,
                 created_at=event.created_at,
@@ -81,6 +85,7 @@ async def send_interaction(
         sender_id=sender.id,
         receiver_id=receiver.id,
         interaction_code=interaction_code,
+        burst_count=burst_count,
         source=source,
         in_reply_to_id=in_reply_to_event_id,
         suppressed=suppressed,
@@ -95,6 +100,7 @@ async def send_interaction(
     return SendInteractionResponse(
         event_id=event.id,
         interaction_code=event.interaction_code,
+        burst_count=event.burst_count,
         sender_id=event.sender_id,
         receiver_id=event.receiver_id,
         created_at=event.created_at,
@@ -123,6 +129,7 @@ async def list_unread(db: AsyncSession, user: User) -> tuple[list[UnreadItem], i
             UnreadItem(
                 event_id=event.id,
                 interaction_code=event.interaction_code,
+                burst_count=event.burst_count,
                 sender=UnreadSender(
                     id=sender.id,
                     nickname=sender.nickname,
