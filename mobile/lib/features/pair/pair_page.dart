@@ -6,6 +6,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../core/api/api_exception.dart';
+import '../../core/theme/app_ui.dart';
 import '../../core/theme/theme_controller.dart';
 import '../../core/theme/theme_picker.dart';
 import '../../data/repositories/app_repositories.dart';
@@ -106,94 +107,97 @@ class _PairPageState extends ConsumerState<PairPage> {
           ),
         ],
       ),
-      body: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            Text(
-              '不用扫码，6 位邀请码即可绑定（严格 1v1）',
-              style: TextStyle(color: palette.textSecondary),
-            ),
-            const SizedBox(height: 24),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const Text('我发起邀请', style: TextStyle(fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 8),
-                    Text(
-                      '生成邀请码发给 TA，对方输入后即可绑定',
-                      style: TextStyle(fontSize: 13, color: palette.textSecondary),
-                    ),
-                    const SizedBox(height: 12),
-                    if (_myInviteCode != null) ...[
-                      SelectableText(
-                        _myInviteCode!,
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 36,
-                          letterSpacing: 10,
-                          fontWeight: FontWeight.bold,
-                          color: palette.accent,
-                        ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        '等待 TA 输入…（自动检测绑定成功）',
-                        textAlign: TextAlign.center,
-                        style: TextStyle(fontSize: 12, color: palette.textSecondary),
-                      ),
-                    ],
-                    const SizedBox(height: 12),
-                    OutlinedButton(
-                      onPressed: _loading ? null : _createInvite,
-                      child: Text(_myInviteCode == null ? '生成邀请码' : '重新生成'),
-                    ),
-                    if (_myInviteCode != null)
-                      TextButton(
-                        onPressed: () => Clipboard.setData(ClipboardData(text: _myInviteCode!)),
-                        child: const Text('复制邀请码'),
-                      ),
-                  ],
+      body: ListView(
+        padding: const EdgeInsets.all(AppUi.pagePadding),
+        children: [
+          AppHintRow(
+            palette: palette,
+            icon: Icons.link_outlined,
+            text: '不用扫码，6 位邀请码即可绑定（严格 1v1）',
+          ),
+          const SizedBox(height: 24),
+          AppSurface(
+            palette: palette,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                AppSectionTitle(
+                  palette: palette,
+                  title: '我发起邀请',
+                  subtitle: '生成邀请码发给 TA，对方输入后即可绑定',
                 ),
-              ),
-            ),
-            const SizedBox(height: 16),
-            Card(
-              child: Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
-                  children: [
-                    const Text('我输入 TA 的邀请码', style: TextStyle(fontWeight: FontWeight.bold)),
-                    const SizedBox(height: 12),
-                    TextField(
-                      controller: _codeController,
-                      keyboardType: TextInputType.number,
-                      maxLength: 6,
-                      decoration: const InputDecoration(
-                        hintText: '6 位数字邀请码',
-                        counterText: '',
-                      ),
+                if (_myInviteCode != null) ...[
+                  const SizedBox(height: 16),
+                  SelectableText(
+                    _myInviteCode!,
+                    textAlign: TextAlign.center,
+                    style: TextStyle(
+                      fontSize: 36,
+                      letterSpacing: 10,
+                      fontWeight: FontWeight.w700,
+                      color: palette.accent,
+                      height: 1.1,
                     ),
-                    const SizedBox(height: 12),
-                    FilledButton(
-                      onPressed: _loading ? null : _join,
-                      child: const Text('确认绑定'),
-                    ),
-                  ],
+                  ),
+                  const SizedBox(height: 8),
+                  Text(
+                    '等待 TA 输入…（自动检测绑定成功）',
+                    textAlign: TextAlign.center,
+                    style: TextStyle(fontSize: 12, color: palette.textSecondary),
+                  ),
+                ],
+                const SizedBox(height: 16),
+                OutlinedButton(
+                  onPressed: _loading ? null : _createInvite,
+                  child: Text(_myInviteCode == null ? '生成邀请码' : '重新生成'),
                 ),
-              ),
+                if (_myInviteCode != null) ...[
+                  const SizedBox(height: 4),
+                  TextButton(
+                    onPressed: () => Clipboard.setData(ClipboardData(text: _myInviteCode!)),
+                    child: const Text('复制邀请码'),
+                  ),
+                ],
+              ],
             ),
-            if (_error != null) ...[
-              const SizedBox(height: 12),
-              Text(_error!, style: const TextStyle(color: Colors.redAccent)),
-            ],
+          ),
+          const SizedBox(height: 16),
+          AppSurface(
+            palette: palette,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                AppSectionTitle(palette: palette, title: '我输入 TA 的邀请码'),
+                const SizedBox(height: 16),
+                TextField(
+                  controller: _codeController,
+                  keyboardType: TextInputType.number,
+                  maxLength: 6,
+                  textAlign: TextAlign.center,
+                  style: TextStyle(
+                    fontSize: 24,
+                    letterSpacing: 8,
+                    fontWeight: FontWeight.w600,
+                    color: palette.textPrimary,
+                  ),
+                  decoration: const InputDecoration(
+                    hintText: '6 位数字邀请码',
+                    counterText: '',
+                  ),
+                ),
+                const SizedBox(height: 16),
+                FilledButton(
+                  onPressed: _loading ? null : _join,
+                  child: Text(_loading ? '绑定中…' : '确认绑定'),
+                ),
+              ],
+            ),
+          ),
+          if (_error != null) ...[
+            const SizedBox(height: 12),
+            AppErrorText(_error!),
           ],
-        ),
+        ],
       ),
     );
   }

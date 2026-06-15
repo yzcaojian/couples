@@ -1,6 +1,6 @@
 # 情侣互动 App — Flutter 客户端
 
-治愈系 UI，对接 `backend` API。
+治愈系 UI，对接 `backend` API。设计系统见 [`doc/06-UI实现与设计系统.md`](../doc/06-UI实现与设计系统.md)。
 
 ## 环境要求
 
@@ -58,21 +58,38 @@ cd mobile
 ```
 lib/
 ├── main.dart / app.dart
-├── core/          # 主题、API、路由
-├── data/          # 模型与仓库
-└── features/      # 登录、配对、主页、接收页
+├── core/
+│   ├── theme/          # app_color_palette, app_theme, app_ui, theme_picker
+│   ├── api/            # HTTP 客户端
+│   └── router/         # GoRouter
+├── data/               # 模型与仓库
+└── features/           # 登录、配对、主页、接收、设置
 ```
+
+## UI 与设计系统
+
+| 文件 | 说明 |
+|------|------|
+| `core/theme/app_color_palette.dart` | 5 套主题色 token |
+| `core/theme/app_ui.dart` | `AppSurface`、`AppBanner`、`AppQuoteBubble` 等 |
+| `core/theme/app_theme.dart` | Material ThemeData（扁平卡片、focus 输入框） |
+
+**页面策略**
+
+- **主页 / 配对 / 登录**：Restrained accent，边框卡片，无 shadow 叠层
+- **接收页**：`accentLight` 全屏沉浸 + 白 copyText 气泡
+- **连点发送**：600ms debounce 合并为 `burstCount`
 
 ## MVP 已实现
 
 - 手机号 + 验证码登录（无 SMS 发送）
-- 创建/输入配对码（1v1）
-- 互动目录网格发送
-- 轮询未读 + **沉浸式接收页**（动效 + 震动 + 音效）
+- 6 位邀请码配对（1v1，2s 轮询检测）
+- 主页：伴侣状态、分类互动 grid、连点倍数发送
+- 轮询未读 + **沉浸式接收页**（Lottie/动效 + 震动 + 音效）
 - 亲密互动锁定展示
-- **5 套主题色系**可切换
+- **5 套主题色系**可切换（登录 / 设置 / 主页更多菜单）
 - **桌面 Widget**（Android 小/中尺寸 + 长按快捷发送）
-- **设置**：震动/音效开关、Widget 配置
+- **设置**：震动/音效开关、Widget 配置、主题切换
 
 ## Widget（Android）
 
@@ -85,10 +102,10 @@ lib/
 
 ## 真机动画体验
 
-- **接收页**：按互动类型播放 Flutter 手绘风动效（想你了/呼叫/晚安等）
+- **接收页**：按互动类型播放 Lottie（优先）或 Flutter 手绘风动效
 - **震动**：映射 catalog 的 `hapticPattern`（V-01/V-02/V-05）
-- **音效**：优先 `assets/sounds/*.mp3`，缺失时用系统提示音
-- **发送反馈**：点击互动后有 emoji _burst 动画 + 震动
+- **音效**：`assets/sounds/*.wav`，缺失时用系统提示音
+- **发送反馈**：连点 overlay emoji ×N + debounce 发送 + SnackBar
 
 真机调试：
 
@@ -97,4 +114,9 @@ lib/
 & $flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000/v1
 ```
 
-将 `assets/sounds/` 下放入 `miss_you.mp3`、`call.mp3` 等可启用完整音效。
+## 相关文档
+
+- [根目录 README](../README.md)
+- [视觉规范 v1.1](../doc/01-治愈系视觉规范.md)
+- [交互稿 v1.1](../doc/04-交互说明稿与线框.md)
+- [UI 实现与设计系统](../doc/06-UI实现与设计系统.md)

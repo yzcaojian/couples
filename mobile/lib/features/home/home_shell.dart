@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../core/api/api_exception.dart';
 import '../../core/theme/app_color_palette.dart';
+import '../../core/theme/app_ui.dart';
 import '../../core/theme/theme_controller.dart';
 import '../../core/theme/theme_picker.dart';
 import '../../data/models/app_models.dart';
@@ -92,6 +93,36 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     _burstSender.tap(item.code);
   }
 
+  void _openMoreMenu(BuildContext context) {
+    showAppMenuSheet(
+      context,
+      items: [
+        AppMenuItem(
+          icon: Icons.widgets_outlined,
+          label: '桌面小组件',
+          subtitle: '点一下桌面就能发「想你了」',
+          onTap: () => context.push('/settings/widget'),
+        ),
+        AppMenuItem(
+          icon: Icons.palette_outlined,
+          label: '主题色系',
+          onTap: () => showThemePickerSheet(context),
+        ),
+        AppMenuItem(
+          icon: Icons.settings_outlined,
+          label: '设置',
+          onTap: () => context.push('/settings'),
+        ),
+        AppMenuItem(
+          icon: Icons.logout,
+          label: '退出登录',
+          destructive: true,
+          onTap: () => ref.read(sessionProvider.notifier).logout(),
+        ),
+      ],
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final session = ref.watch(sessionProvider).valueOrNull;
@@ -100,7 +131,10 @@ class _HomeShellState extends ConsumerState<HomeShell> {
     final palette = ref.watch(appPaletteProvider);
 
     if (user == null || catalog == null) {
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
+      return Scaffold(
+        backgroundColor: palette.background,
+        body: AppLoadingBody(palette: palette),
+      );
     }
 
     final partner = user.partner!;
@@ -111,79 +145,71 @@ class _HomeShellState extends ConsumerState<HomeShell> {
 
     return Scaffold(
       appBar: AppBar(
-        title: const Text('主页'),
-        actions: [
-          IconButton(
-            icon: const Icon(Icons.widgets_outlined),
-            tooltip: '小组件',
-            onPressed: () => context.push('/settings/widget'),
+        title: Text.rich(
+          TextSpan(
+            style: TextStyle(color: palette.textPrimary, fontSize: 18, fontWeight: FontWeight.w600),
+            children: [
+              const TextSpan(text: '发给 '),
+              TextSpan(text: partner.nickname, style: TextStyle(color: palette.accent)),
+            ],
           ),
+        ),
+        actions: [
           IconButton(
             icon: const Icon(Icons.settings_outlined),
             tooltip: '设置',
             onPressed: () => context.push('/settings'),
           ),
           IconButton(
-            icon: const Icon(Icons.palette_outlined),
-            tooltip: '主题色系',
-            onPressed: () => showThemePickerSheet(context),
-          ),
-          IconButton(
-            icon: const Icon(Icons.logout),
-            onPressed: () => ref.read(sessionProvider.notifier).logout(),
+            icon: const Icon(Icons.more_vert),
+            tooltip: '更多',
+            onPressed: () => _openMoreMenu(context),
           ),
         ],
       ),
       body: Stack(
         children: [
           RefreshIndicator(
+            color: palette.accent,
             onRefresh: () => ref.read(sessionProvider.notifier).refreshUser(),
             child: ListView(
-              padding: const EdgeInsets.all(16),
+              padding: const EdgeInsets.fromLTRB(AppUi.contentPadding, 8, AppUi.contentPadding, 24),
               children: [
-                if (!user.widgetAdded)
-                  Card(
-                    color: palette.accentLight.withValues(alpha: 0.55),
-                    child: ListTile(
-                      leading: Icon(Icons.widgets, color: palette.accent),
-                      title: const Text('添加桌面小组件'),
-                      subtitle: const Text('点一下桌面就能发「想你了」'),
-                      trailing: const Icon(Icons.chevron_right),
-                      onTap: () => context.push('/settings/widget'),
-                    ),
-                  ),
-                if (!user.widgetAdded) const SizedBox(height: 12),
                 _PartnerCard(partner: partner, days: user.pair?.daysTogether ?? 1, palette: palette),
-                const SizedBox(height: 8),
-                Text(
-                  '连点同一表情可累计倍数发送',
-                  style: TextStyle(fontSize: 12, color: palette.textSecondary),
+                if (!user.widgetAdded) ...[
+                  const SizedBox(height: 16),
+                  AppBanner(
+                    palette: palette,
+                    title: '添加桌面小组件',
+                    subtitle: '桌面一键发送「想你了」',
+                    onTap: () => context.push('/settings/widget'),
+                  ),
+                ],
+                const SizedBox(height: 20),
+                AppHintRow(
+                  palette: palette,
+                  icon: Icons.touch_app_outlined,
+                  text: '连点同一表情可累计倍数发送',
                 ),
-                const SizedBox(height: 12),
-                for (final category in catalog.categories) ...[
-                  if ((grouped[category.id] ?? []).isNotEmpty) ...[
-                    Text(
-                      category.name,
-                      style: TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.bold,
-                        color: palette.textPrimary,
-                      ),
-                    ),
-                    const SizedBox(height: 8),
+                const SizedBox(height: 20),
+                for (var i = 0; i < catalog.categories.length; i++)
+                  if ((grouped[catalog.categories[i].id] ?? []).isNotEmpty) ...[
+                    if (i > 0) const SizedBox(height: 8),
+                    AppCategoryHeader(label: catalog.categories[i].name, palette: palette),
+                    const SizedBox(height: 12),
                     GridView.builder(
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
                       gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 3,
-                        mainAxisSpacing: 10,
-                        crossAxisSpacing: 10,
-                        childAspectRatio: 0.82,
+                        mainAxisSpacing: 12,
+                        crossAxisSpacing: 12,
+                        childAspectRatio: 0.84,
                       ),
-                      itemCount: grouped[category.id]!.length,
+                      itemCount: grouped[catalog.categories[i].id]!.length,
                       itemBuilder: (context, index) {
-                        final item = grouped[category.id]![index];
-                        return _InteractionCard(
+                        final item = grouped[catalog.categories[i].id]![index];
+                        return _InteractionTile(
                           item: item,
                           palette: palette,
                           intimateAvailable: user.intimateAvailable,
@@ -191,9 +217,7 @@ class _HomeShellState extends ConsumerState<HomeShell> {
                         );
                       },
                     ),
-                    const SizedBox(height: 16),
                   ],
-                ],
               ],
             ),
           ),
@@ -225,41 +249,113 @@ class _PartnerCard extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Row(
-          children: [
-            CircleAvatar(
-              radius: 28,
+    final online = partner.online;
+
+    return AppSurface(
+      palette: palette,
+      accentBorder: true,
+      child: Row(
+        children: [
+          DecoratedBox(
+            decoration: BoxDecoration(
+              shape: BoxShape.circle,
+              border: Border.all(
+                color: online ? palette.accent : palette.textSecondary.withValues(alpha: 0.35),
+                width: online ? 2 : 1,
+              ),
+            ),
+            child: CircleAvatar(
+              radius: 26,
               backgroundColor: palette.accentLight,
               child: Text(
                 partner.nickname.isNotEmpty ? partner.nickname[0] : '?',
-                style: const TextStyle(fontSize: 22),
+                style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600, color: palette.textPrimary),
               ),
             ),
-            const SizedBox(width: 16),
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(partner.nickname, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
-                  Text('在一起 $days 天', style: TextStyle(color: palette.textSecondary)),
-                  if (partner.presetStatusText != null)
-                    Text(partner.presetStatusText!, style: TextStyle(color: palette.accent)),
-                ],
-              ),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  partner.nickname,
+                  style: TextStyle(
+                    fontSize: 18,
+                    fontWeight: FontWeight.w600,
+                    color: palette.textPrimary,
+                    height: 1.2,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Row(
+                  children: [
+                    _StatusDot(online: online, palette: palette),
+                    const SizedBox(width: 6),
+                    Text(
+                      online ? '在线' : '离线',
+                      style: TextStyle(fontSize: 13, color: palette.textSecondary),
+                    ),
+                    if (partner.presetStatusText != null) ...[
+                      Text(' · ', style: TextStyle(color: palette.textSecondary.withValues(alpha: 0.6))),
+                      Flexible(
+                        child: Text(
+                          partner.presetStatusText!,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(fontSize: 13, color: palette.accent),
+                        ),
+                      ),
+                    ],
+                  ],
+                ),
+              ],
             ),
-            Icon(Icons.favorite, color: partner.online ? palette.accent : palette.textSecondary),
-          ],
-        ),
+          ),
+          const SizedBox(width: 8),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Text(
+                '$days',
+                style: TextStyle(
+                  fontSize: 22,
+                  fontWeight: FontWeight.w700,
+                  color: palette.accent,
+                  height: 1,
+                ),
+              ),
+              const SizedBox(height: 2),
+              Text('天', style: TextStyle(fontSize: 12, color: palette.textSecondary)),
+            ],
+          ),
+        ],
       ),
     );
   }
 }
 
-class _InteractionCard extends StatelessWidget {
-  const _InteractionCard({
+class _StatusDot extends StatelessWidget {
+  const _StatusDot({required this.online, required this.palette});
+
+  final bool online;
+  final AppColorPalette palette;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      width: 8,
+      height: 8,
+      decoration: BoxDecoration(
+        shape: BoxShape.circle,
+        color: online ? palette.accent : palette.textSecondary.withValues(alpha: 0.45),
+      ),
+    );
+  }
+}
+
+class _InteractionTile extends StatelessWidget {
+  const _InteractionTile({
     required this.item,
     required this.palette,
     required this.intimateAvailable,
@@ -275,36 +371,59 @@ class _InteractionCard extends StatelessWidget {
   Widget build(BuildContext context) {
     final locked = item.requiresIntimate && !intimateAvailable;
     final emoji = locked ? '🔒' : emojiForInteraction(item.code);
-    return InkWell(
-      onTap: locked ? null : onTap,
-      borderRadius: BorderRadius.circular(16),
-      child: Card(
+
+    return Semantics(
+      button: true,
+      enabled: !locked,
+      label: locked ? '${item.name}，需解锁' : item.name,
+      child: Material(
         color: locked ? palette.background : palette.card,
-        child: Padding(
-          padding: const EdgeInsets.all(10),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(emoji, style: const TextStyle(fontSize: 28)),
-              const SizedBox(height: 6),
-              Text(
-                item.name,
-                textAlign: TextAlign.center,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  fontWeight: FontWeight.w600,
-                  color: locked ? palette.textSecondary : palette.textPrimary,
-                ),
+        borderRadius: BorderRadius.circular(AppUi.radiusSm),
+        child: InkWell(
+          onTap: locked ? null : onTap,
+          borderRadius: BorderRadius.circular(AppUi.radiusSm),
+          splashColor: palette.accent.withValues(alpha: 0.12),
+          highlightColor: palette.accent.withValues(alpha: 0.06),
+          child: Ink(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(AppUi.radiusSm),
+              border: Border.all(
+                color: locked
+                    ? palette.textSecondary.withValues(alpha: 0.15)
+                    : palette.textSecondary.withValues(alpha: 0.12),
               ),
-              Text(
-                item.copyText,
-                textAlign: TextAlign.center,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(fontSize: 10, color: palette.textSecondary),
+            ),
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 10),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  Text(emoji, style: const TextStyle(fontSize: 28, height: 1.1)),
+                  const SizedBox(height: 6),
+                  Text(
+                    item.name,
+                    textAlign: TextAlign.center,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: locked ? palette.textSecondary : palette.textPrimary,
+                    ),
+                  ),
+                  if (item.copyText.isNotEmpty) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      item.copyText,
+                      textAlign: TextAlign.center,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(fontSize: 10, height: 1.25, color: palette.textSecondary),
+                    ),
+                  ],
+                ],
               ),
-            ],
+            ),
           ),
         ),
       ),

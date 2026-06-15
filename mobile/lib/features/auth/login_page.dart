@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/api/api_exception.dart';
+import '../../core/theme/app_ui.dart';
 import '../../core/theme/theme_controller.dart';
 import '../../core/theme/theme_picker.dart';
 import '../session/session_controller.dart';
@@ -61,49 +62,49 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     return Scaffold(
       body: SafeArea(
         child: Padding(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(AppUi.pagePadding),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              const SizedBox(height: 32),
+              const SizedBox(height: 24),
               Text(
-                '💕 情侣互动',
+                '情侣互动',
                 textAlign: TextAlign.center,
                 style: TextStyle(
                   fontSize: 28,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w700,
                   color: palette.textPrimary,
+                  height: 1.2,
                 ),
               ),
               const SizedBox(height: 8),
               Text(
                 '一键发送想你了，不用聊天',
                 textAlign: TextAlign.center,
-                style: TextStyle(color: palette.textSecondary),
+                style: TextStyle(fontSize: 15, color: palette.textSecondary),
               ),
               const SizedBox(height: 24),
               const ThemePicker(compact: true),
               if (kDebugMode && kIsWeb) ...[
                 const SizedBox(height: 16),
-                Container(
+                AppSurface(
+                  palette: palette,
                   padding: const EdgeInsets.all(12),
-                  decoration: BoxDecoration(
-                    color: palette.accent.withValues(alpha: 0.12),
-                    borderRadius: BorderRadius.circular(12),
-                    border: Border.all(color: palette.accent.withValues(alpha: 0.35)),
-                  ),
+                  background: palette.accent.withValues(alpha: 0.08),
+                  accentBorder: true,
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: [
-                      Text(
-                        'Web 双人体验：开两个窗口，各点一个按钮',
-                        style: TextStyle(fontSize: 12, color: palette.textSecondary),
+                      AppHintRow(
+                        palette: palette,
+                        icon: Icons.groups_outlined,
+                        text: 'Web 双人体验：开两个窗口，各点一个按钮',
                       ),
                       const SizedBox(height: 10),
                       Row(
                         children: [
                           Expanded(
-                            child: FilledButton.tonal(
+                            child: OutlinedButton(
                               onPressed: _loading || session.isLoading
                                   ? null
                                   : () => _quickLogin('13800000001'),
@@ -112,7 +113,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                           ),
                           const SizedBox(width: 10),
                           Expanded(
-                            child: FilledButton.tonal(
+                            child: OutlinedButton(
                               onPressed: _loading || session.isLoading
                                   ? null
                                   : () => _quickLogin('13800000002'),
@@ -126,32 +127,40 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 ),
               ],
               const SizedBox(height: 24),
-              TextField(
-                controller: _phoneController,
-                keyboardType: TextInputType.phone,
-                decoration: const InputDecoration(labelText: '手机号'),
-              ),
-              const SizedBox(height: 16),
-              TextField(
-                controller: _codeController,
-                keyboardType: TextInputType.number,
-                decoration: const InputDecoration(labelText: '验证码'),
+              AppSurface(
+                palette: palette,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    TextField(
+                      controller: _phoneController,
+                      keyboardType: TextInputType.phone,
+                      decoration: const InputDecoration(labelText: '手机号'),
+                    ),
+                    const SizedBox(height: 16),
+                    TextField(
+                      controller: _codeController,
+                      keyboardType: TextInputType.number,
+                      decoration: const InputDecoration(labelText: '验证码'),
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(height: 12),
-              Container(
+              AppSurface(
+                palette: palette,
                 padding: const EdgeInsets.all(12),
-                decoration: BoxDecoration(
-                  color: palette.accentLight.withValues(alpha: 0.5),
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Text(
-                  '开发模式：验证码固定 123456，无需发短信。\n请确保后端运行在 http://127.0.0.1:8000',
-                  style: TextStyle(fontSize: 12, color: palette.textSecondary),
+                background: palette.accent.withValues(alpha: 0.06),
+                accentBorder: true,
+                child: AppHintRow(
+                  palette: palette,
+                  icon: Icons.developer_mode_outlined,
+                  text: '开发模式：验证码固定 123456，无需发短信。\n请确保后端运行在 http://127.0.0.1:8000',
                 ),
               ),
               if (_error != null) ...[
                 const SizedBox(height: 12),
-                Text(_error!, style: const TextStyle(color: Colors.redAccent)),
+                AppErrorText(_error!),
               ],
               const Spacer(),
               FilledButton(

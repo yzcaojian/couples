@@ -9,7 +9,9 @@ import 'package:go_router/go_router.dart';
 import '../../core/api/api_exception.dart';
 
 import '../../core/theme/app_color_palette.dart';
+import '../../core/theme/app_ui.dart';
 import '../../core/theme/theme_controller.dart';
+import '../../core/theme/theme_picker.dart';
 
 import '../../data/models/app_models.dart';
 
@@ -58,9 +60,9 @@ class _WidgetConfigPageState extends ConsumerState<WidgetConfigPage> {
 
 
     if (catalog == null || _draft == null) {
-
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
-
+      return Scaffold(
+        body: AppLoadingBody(palette: ref.watch(appPaletteProvider)),
+      );
     }
 
 
@@ -96,21 +98,15 @@ class _WidgetConfigPageState extends ConsumerState<WidgetConfigPage> {
           const SizedBox(height: 16),
 
           _PreviewCard(
-
+            palette: palette,
             title: '小尺寸预览',
-
             child: _SmallWidgetPreview(config: _draft!, catalog: catalog, palette: palette),
-
           ),
-
           const SizedBox(height: 12),
-
           _PreviewCard(
-
+            palette: palette,
             title: '中尺寸预览',
-
             child: _MediumWidgetPreview(config: _draft!, catalog: catalog, palette: palette),
-
           ),
 
           const SizedBox(height: 20),
@@ -278,20 +274,21 @@ class SettingsPage extends ConsumerWidget {
 
 
     if (user == null) {
-
-      return const Scaffold(body: Center(child: CircularProgressIndicator()));
-
+      return Scaffold(body: AppLoadingBody(palette: palette));
     }
 
-
-
     return Scaffold(
-
       appBar: AppBar(title: const Text('设置')),
-
       body: ListView(
-
+        padding: const EdgeInsets.symmetric(vertical: 8),
         children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(AppUi.contentPadding, 8, AppUi.contentPadding, 4),
+            child: AppHintRow(
+              palette: palette,
+              text: '互动反馈与桌面小组件',
+            ),
+          ),
 
           SwitchListTile(
 
@@ -330,19 +327,13 @@ class SettingsPage extends ConsumerWidget {
           ),
 
           ListTile(
-
             title: const Text('主题色系'),
-
-            subtitle: const Text('在登录页或点右上角调色盘切换'),
-
+            subtitle: const Text('切换粉/红/蓝/绿/紫'),
             trailing: const Icon(Icons.palette_outlined),
-
+            onTap: () => showThemePickerSheet(context),
           ),
-
         ],
-
       ),
-
     );
 
   }
@@ -366,49 +357,30 @@ class SettingsPage extends ConsumerWidget {
 
 
 class _PreviewCard extends StatelessWidget {
+  const _PreviewCard({
+    required this.palette,
+    required this.title,
+    required this.child,
+  });
 
-  const _PreviewCard({required this.title, required this.child});
-
-
-
+  final AppColorPalette palette;
   final String title;
-
   final Widget child;
 
-
-
   @override
-
   Widget build(BuildContext context) {
-
-    return Card(
-
-      child: Padding(
-
-        padding: const EdgeInsets.all(16),
-
-        child: Column(
-
-          crossAxisAlignment: CrossAxisAlignment.start,
-
-          children: [
-
-            Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
-
-            const SizedBox(height: 12),
-
-            child,
-
-          ],
-
-        ),
-
+    return AppSurface(
+      palette: palette,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          AppSectionTitle(palette: palette, title: title),
+          const SizedBox(height: 12),
+          child,
+        ],
       ),
-
     );
-
   }
-
 }
 
 

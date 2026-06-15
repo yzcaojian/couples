@@ -86,13 +86,9 @@ class _PaletteChip extends StatelessWidget {
               decoration: BoxDecoration(
                 color: palette.accent,
                 shape: BoxShape.circle,
-                boxShadow: [
-                  BoxShadow(
-                    color: palette.accent.withValues(alpha: 0.35),
-                    blurRadius: 4,
-                    offset: const Offset(0, 1),
-                  ),
-                ],
+                border: Border.all(
+                  color: selected ? palette.textPrimary.withValues(alpha: 0.15) : palette.accent.withValues(alpha: 0.25),
+                ),
               ),
             ),
             if (!compact) ...[
