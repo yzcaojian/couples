@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -23,11 +25,28 @@ class ReceivePage extends ConsumerStatefulWidget {
 
 class _ReceivePageState extends ConsumerState<ReceivePage> {
   bool _ackReady = false;
+  bool _markedRead = false;
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) => _playExperience());
+  }
+
+  @override
+  void dispose() {
+    unawaited(_markReadIfNeeded());
+    super.dispose();
+  }
+
+  Future<void> _markReadIfNeeded() async {
+    if (_markedRead) return;
+    _markedRead = true;
+    try {
+      await guardApi(
+        () => ref.read(interactionRepositoryProvider).markRead([widget.payload.eventId]),
+      );
+    } catch (_) {}
   }
 
   Future<void> _playExperience() async {
@@ -50,7 +69,11 @@ class _ReceivePageState extends ConsumerState<ReceivePage> {
     final palette = ref.watch(appPaletteProvider);
     final burst = widget.payload.burstCount > 1;
 
-    return Scaffold(
+    return PopScope(
+      onPopInvokedWithResult: (didPop, _) {
+        if (didPop) unawaited(_markReadIfNeeded());
+      },
+      child: Scaffold(
       backgroundColor: palette.accentLight,
       body: SafeArea(
         child: Padding(
@@ -106,13 +129,12 @@ class _ReceivePageState extends ConsumerState<ReceivePage> {
           ),
         ),
       ),
+      ),
     );
   }
 
   Future<void> _close(BuildContext context, WidgetRef ref) async {
-    await guardApi(
-      () => ref.read(interactionRepositoryProvider).markRead([widget.payload.eventId]),
-    );
+    await _markReadIfNeeded();
     if (context.mounted) context.pop();
   }
 }

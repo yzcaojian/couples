@@ -107,10 +107,28 @@ lib/
 - **音效**：`assets/sounds/*.wav`，缺失时用系统提示音
 - **发送反馈**：连点 overlay emoji ×N + debounce 发送 + SnackBar
 
-真机调试：
+## 真机调试（v1.2 推荐 USB）
+
+Android 真机默认 API：`http://127.0.0.1:8000/v1`（经 USB 隧道，不依赖 WiFi）。
 
 ```powershell
-# Android（API 地址模拟器用 10.0.2.2）
+# 1. 后端（127.0.0.1 即可）
+cd backend
+.\.venv\Scripts\uvicorn.exe app.main:app --reload --host 127.0.0.1 --port 8000
+
+# 2. USB 连接手机并开启调试后
+..\scripts\install-phone-usb.bat
+
+# 3. 重新打包（改代码后）
+$env:JAVA_HOME = "D:\Program Files\Android\Android Studio\jbr"
+flutter build apk --debug
+```
+
+**同一 WiFi 模式**：修改 `lib/core/config/api_config.dart` 中 `_androidDevLanBase` 为电脑局域网 IP，运行 `scripts\open-firewall-8000.bat`（管理员），后端用 `--host 0.0.0.0`。
+
+**Android 模拟器**：
+
+```powershell
 & $flutter run --dart-define=API_BASE_URL=http://10.0.2.2:8000/v1
 ```
 
@@ -118,5 +136,5 @@ lib/
 
 - [根目录 README](../README.md)
 - [视觉规范 v1.1](../doc/01-治愈系视觉规范.md)
-- [交互稿 v1.1](../doc/04-交互说明稿与线框.md)
-- [UI 实现与设计系统](../doc/06-UI实现与设计系统.md)
+- [交互稿 v1.2](../doc/04-交互说明稿与线框.md)
+- [UI 实现与设计系统 v1.2](../doc/06-UI实现与设计系统.md)

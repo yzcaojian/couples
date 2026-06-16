@@ -2,8 +2,8 @@ import 'package:flutter/foundation.dart';
 
 const _apiBaseFromDefine = String.fromEnvironment('API_BASE_URL');
 
-/// 开发默认：Web/Desktop 用 localhost；Android 真机用局域网 IP（与 PC 同一 WiFi）
-const _androidDevLanBase = 'http://192.168.0.103:8000/v1';
+/// Android 真机 USB：127.0.0.1 + adb reverse tcp:8000 tcp:8000（不依赖 WiFi）
+const _androidDevLanBase = 'http://127.0.0.1:8000/v1';
 const _localDevBase = 'http://127.0.0.1:8000/v1';
 
 String get kApiBaseUrl {

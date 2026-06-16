@@ -85,8 +85,7 @@ class _UnreadPollerState extends ConsumerState<UnreadPoller> with WidgetsBinding
         ),
       );
 
-      // 关闭接收页后允许再次弹出下一条
-      _lastShownEventId = null;
+      // 未标已读时保留 _lastShownEventId，避免同一条重复弹出
     } catch (e) {
       if (kDebugMode) debugPrint('[Unread] poll error: $e');
     } finally {
